@@ -11,7 +11,7 @@ const geistMono = localFont({ src: "./fonts/GeistMono.woff2", variable: "--font-
 
 export const metadata: Metadata = {
   title: { default: "ShipTrace", template: "%s — ShipTrace" },
-  description: "NCR & Defect Intelligence Platform for shipyards. Self-hosted.",
+  description: "ShipTrace is a self-hosted NCR and defect intelligence platform for shipyard quality control, with Pareto analytics and pattern detection on your own data.",
   authors: [{ name: "Suji Kumar C", url: "https://sujikumar.com" }],
 }
 
