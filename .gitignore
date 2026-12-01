@@ -12,3 +12,7 @@ out/
 .dev.vars.*
 *.pem
 *.key
+
+# Next.js generated types and TypeScript cache
+next-env.d.ts
+*.tsbuildinfo

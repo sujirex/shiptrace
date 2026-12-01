@@ -148,7 +148,7 @@ export default function AnalyticsPage() {
           <h3 style={{ fontSize: 13, marginBottom: 14 }}>Severity Breakdown</h3>
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
-              <Pie data={severityData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label={({ name, percent }) => `${name} ${(percent*100).toFixed(0)}%`} labelLine={false}
+              <Pie data={severityData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={75} label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`} labelLine={false}
                 style={{ fontSize: 10 }}>
                 {severityData.map((_, i) => <Cell key={i} fill={[RED, AMBER, GREEN][i] ?? COLORS[i]} />)}
               </Pie>
