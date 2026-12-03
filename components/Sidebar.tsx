@@ -66,7 +66,7 @@ export default function Sidebar() {
             <span>v0.1 · Self-hosted</span>
             {themeBtn}
           </div>
-          <a className="credit" href="https://sujikumar.com/" rel="author" title="Built by Suji Kumar C — Digital Maritime Engineer">
+          <a className="credit" href="https://sujikumar.com/" target="_blank" rel="author noopener" title="Built by Suji Kumar C — Digital Maritime Engineer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/ss-emblem.svg" alt="" width={20} height={20} />
             <span>Built by <b>Suji Kumar C</b></span>
