@@ -1,0 +1,49 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Acceptance checks" description="Check a weld imperfection against ISO 5817 quality levels B, C and D, hull alignment, edge gaps, undercut and fairness against IACS Recommendation 47, and coating DFT readings against the IMO PSPC 90/10 and ISO 19840 80/20 rules." pageKey="tools">
+  <div class="ph"><div><h1>Acceptance checks</h1><p>Is it a nonconformity? Enter what you measured and see the limit, the verdict and the usual remedy — then raise the NCR with the measurement filled in.</p></div></div>
+  <div class="tabs" role="tablist"><button type="button" role="tab" data-tt="weld">Weld — ISO 5817</button><button type="button" role="tab" data-tt="hull">Hull — IACS Rec. 47</button><button type="button" role="tab" data-tt="dft">Coating — DFT</button></div>
+
+  <section class="card" data-tool="weld">
+    <div class="grid g2"><div>
+      <div class="fgrid"><label class="f wide">Imperfection (ISO 6520-1)<select name="imp"></select></label>
+        <label class="f" data-in="t">Plate thickness t (mm)<input type="number" name="t" value="12" min="0" step="0.5" /></label>
+        <label class="f" data-in="b">Weld face / bead width b (mm)<input type="number" name="b" value="14" min="0" step="0.5" /></label>
+        <label class="f" data-in="a">Throat a (mm)<input type="number" name="a" value="5" min="0" step="0.5" /></label>
+        <label class="f" data-in="s">Weld thickness s or a (mm)<input type="number" name="s" value="10" min="0" step="0.5" /></label>
+        <label class="f" data-hrow>Measured h or d (mm)<input type="number" name="h" value="0.8" min="0" step="0.1" /></label></div>
+      <div data-out style="margin-top:12px"></div></div>
+      <div><div data-sketch></div><p class="fine">ISO 5817 gives three quality levels: B stringent, C intermediate, D moderate. The level is set by the drawing, the class or the contract; many hull structures are inspected to level C. Values here are for t &gt; 3 mm. For short imperfections the total length must stay within 25 mm in any 100 mm of weld. Check against the edition named in your contract.</p></div></div>
+  </section>
+
+  <section class="card" data-tool="hull" hidden>
+    <div class="grid g2"><div>
+      <div class="fgrid"><label class="f wide">Check<select name="hk"><option value="butt">Butt joint misalignment</option><option value="cruc">Cruciform / tee misalignment</option><option value="uc">Weld undercut</option><option value="gapb">Butt weld edge gap (manual)</option><option value="gapf">Fillet weld root gap (tee)</option><option value="fair">Fairness of plating between frames</option></select></label>
+        <label class="f" data-hk="butt cruc"><span>Member</span><select name="mem"><option value="strength">Strength member</option><option value="other">Other member</option></select></label>
+        <label class="f" data-hk="uc">Weld<select name="uck"><option value="butt-strength">Butt, strength member</option><option value="butt-other">Butt, other member</option><option value="fillet">Fillet</option></select></label>
+        <label class="f" data-hk="fair">Location<select name="fz"></select></label>
+        <label class="f" data-hk="butt cruc gapb gapf">Thickness t (mm) <span class="hint">lesser plate; t₁ for cruciform</span><input type="number" name="ht" value="14" min="0" step="0.5" /></label>
+        <label class="f"><span data-vlabel>Measured (mm)</span><input type="number" name="hv" value="2.5" min="0" step="0.1" /></label></div>
+      <div data-hout style="margin-top:12px"></div></div>
+      <div><p class="fine" style="margin-top:0">IACS Recommendation No. 47, <i>Shipbuilding and Repair Quality Standard</i>, Part A (new construction), gives a <b>standard</b> range expected in normal work and a <b>limit</b> range beyond which remedial work is needed. Where established yard or national standards are approved by the class society, those govern.</p>
+        <table class="t" style="margin-top:8px"><thead><tr><th scope="col">Item</th><th scope="col">Standard</th></tr></thead><tbody>
+          <tr><td>Butt misalignment, strength</td><td class="mono">a ≤ 0.15 t, max 4 mm</td></tr><tr><td>Butt misalignment, other</td><td class="mono">a ≤ 0.2 t, max 4 mm</td></tr>
+          <tr><td>Cruciform, strength / other</td><td class="mono">a ≤ t₁/3 · t₁/2</td></tr><tr><td>Undercut, butt strength</td><td class="mono">≤ 0.5 mm</td></tr><tr><td>Undercut, butt other / fillet</td><td class="mono">≤ 0.8 mm</td></tr>
+          <tr><td>Butt edge gap, manual</td><td class="mono">≤ 3 mm (limit 5)</td></tr><tr><td>Tee fillet gap</td><td class="mono">≤ 2 mm (limit 3)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="card" data-tool="dft" hidden>
+    <div class="fgrid"><label class="f">Rule<select name="rule"><option value="90/10">IMO PSPC 90/10 (ballast tanks)</option><option value="80/20">ISO 19840 80/20 (general)</option></select></label>
+      <label class="f">Nominal DFT, NDFT (µm)<input type="number" name="ndft" value="320" min="1" /></label>
+      <label class="f">Maximum DFT (µm) <span class="hint">blank = 3 × NDFT</span><input type="number" name="dmax" value="" min="1" placeholder="per paint maker" /></label>
+      <label class="f wide">Readings (µm) <span class="hint">paste from the gauge: spaces, commas or new lines</span><textarea name="readings" rows="4" placeholder="320 345 298 …"></textarea></label></div>
+    <p><button type="button" class="btn sm" data-sample>Load a sample survey</button></p>
+    <div data-dout></div>
+    <p class="fine">PSPC (MSC.215(82)): 90 % of readings at or above NDFT and none of the other 10 % below 0.9 × NDFT; NDFT 320 µm for epoxy systems in dedicated seawater ballast tanks. ISO 19840: mean at or above NDFT, every reading at least 0.8 × NDFT, and readings between 0.8 and 1.0 × NDFT no more than 20 %. Neither may exceed the paint maker's maximum; if none is specified, 3 × NDFT is a common default.</p>
+  </section>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/tools';
+  init();
+</script>

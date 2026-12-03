@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Analytics" description="Quality analytics for shipyard NCRs: c-chart control limits, Pareto by category, defect type, root cause, department or block, department-by-category heat map, time to close, rework cost and escape rate." pageKey="analytics" wide>
+  <div class="ph"><div><h1>Analytics</h1><p>Is the process stable, where do the problems concentrate, who closes on time and what does rework cost. Every chart reads from the same register.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/analytics';
+  init();
+</script>

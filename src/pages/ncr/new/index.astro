@@ -1,0 +1,12 @@
+---
+import AppShell from '../../../layouts/AppShell.astro';
+---
+<AppShell title="Raise an NCR" description="Raise a non-conformance report: pick the block on the hull profile, record the defect against its requirement, set severity, target date and responsible department." pageKey="new">
+  <div class="ph"><div><h1 data-h>Raise an NCR</h1><p>Record what was found, where, and against which requirement. Containment, correction and root cause follow as the NCR moves through its stages.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../../scripts/pages/form';
+  if (new URLSearchParams(location.search).get('id')) { const h = document.querySelector('[data-h]'); if (h) h.textContent = 'Edit NCR ' + new URLSearchParams(location.search).get('id'); }
+  init();
+</script>

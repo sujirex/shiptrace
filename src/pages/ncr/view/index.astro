@@ -1,0 +1,10 @@
+---
+import AppShell from '../../../layouts/AppShell.astro';
+---
+<AppShell title="NCR" description="A non-conformance report: record, lifecycle, root cause with 5 whys and a cause-and-effect diagram, actions, verification, photos and history." pageKey="ncr" wide>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../../scripts/pages/detail';
+  init();
+</script>

@@ -1,18 +1,10 @@
 node_modules/
-.next/
-out/
-.env*.local
-*.log
-
-# Secrets: never commit (added in security review, Nov 2026)
+dist/
+.astro/
 .env
 .env.*
 !.env.example
 .dev.vars
-.dev.vars.*
 *.pem
 *.key
-
-# Next.js generated types and TypeScript cache
-next-env.d.ts
-*.tsbuildinfo
+.DS_Store

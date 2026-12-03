@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Hull defect map" description="See where defects cluster on the hull: a profile of each vessel with its block division, every block shaded by a severity-weighted, time-decayed NCR score." pageKey="hull" wide>
+  <div class="ph"><div><h1>Hull defect map</h1><p>Where on the ship the problems are. Each block is shaded by its NCRs — more, more severe and more recent make it darker. Hot blocks point to a workshop, a sequence or a design detail worth a closer look.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/hull';
+  init();
+</script>

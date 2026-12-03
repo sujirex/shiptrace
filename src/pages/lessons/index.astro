@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Recurring defects & lessons" description="Defects that keep coming back across blocks and vessels, with their usual cause, cost, timeline and lessons learned — and a pre-work checklist built from those lessons." pageKey="lessons" wide>
+  <div class="ph"><div><h1>Recurring defects & lessons</h1><p>The same defect on the next block or the next hull is the costliest kind. ShipTrace groups repeats, shows when they happen and what was learned, so the lesson reaches the team before the work starts.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/lessons';
+  init();
+</script>

@@ -1,0 +1,12 @@
+---
+import AppShell from '../layouts/AppShell.astro';
+---
+<AppShell title="Dashboard" description="ShipTrace is NCR and defect intelligence for shipyard quality control: raise and close non-conformance reports, see where defects cluster on the hull, find recurring problems and check welds and coatings against ISO 5817, IACS Rec. 47 and IMO PSPC." pageKey="home" wide>
+  <div class="ph"><div><h1>Quality dashboard</h1><p>Open and overdue NCRs, how fast they close, where on the hull they cluster and which defects keep coming back.</p></div>
+    <div class="acts"><a class="btn" href="/analytics/">Analytics</a><a class="btn primary" href="/ncr/new/">Raise an NCR</a></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../scripts/pages/home';
+  init();
+</script>

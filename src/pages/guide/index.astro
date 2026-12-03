@@ -1,0 +1,64 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+const box = (x: number, y: number, w: number, t: string, s: string, k = false) => `<rect x="${x}" y="${y}" width="${w}" height="58" rx="12" class="fbx${k ? ' k' : ''}"/><text x="${x + w / 2}" y="${y + 25}" class="ft">${t}</text><text x="${x + w / 2}" y="${y + 43}" class="fs">${s}</text>`;
+const arr = (x1: number, y1: number, x2: number, y2: number) => `<path d="M${x1},${y1} L${x2 - 7},${y2}" class="fa"/><path d="M${x2},${y2} l-8,-5 v10z" class="fah" transform="rotate(${Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI} ${x2} ${y2})"/>`;
+const flow = `<svg viewBox="0 0 1000 250" class="flow" role="img" aria-label="NCR workflow from detection to closure">
+${box(10, 20, 150, 'Detect', 'inspection, survey, trial')}${arr(160, 49, 190, 49)}
+${box(190, 20, 150, 'Raise', 'record, severity, target', true)}${arr(340, 49, 370, 49)}
+${box(370, 20, 150, 'Contain', 'tag, hold, check similar', true)}${arr(520, 49, 550, 49)}
+<path d="M550,49 l30,-29 l30,29 l-30,29z" class="fd"/><text x="580" y="53" class="fs">dispose</text>${arr(610, 49, 640, 49)}
+${box(640, 20, 160, 'Correct', 'rework, repair, concession', true)}${arr(800, 49, 830, 49)}
+${box(830, 20, 160, 'Root cause', '5 whys, 6M', true)}${arr(910, 78, 910, 150)}
+${box(830, 150, 160, 'Corrective action', 'change the process', true)}${arr(830, 179, 800, 179)}
+${box(640, 150, 160, 'Verify', 'NDT, test, class', true)}${arr(640, 179, 610, 179)}
+${box(450, 150, 160, 'Close', 'effective? lesson', true)}${arr(450, 179, 420, 179)}
+${box(260, 150, 160, 'Learn', 'patterns, checklists')}${arr(260, 179, 230, 179)}
+${box(70, 150, 160, 'Prevent', 'next block, next hull')}
+</svg>`;
+---
+<AppShell title="Guide & standards" description="How ShipTrace handles non-conformance reports and how its analytics work: ISO 9001 clauses 8.7 and 10.2, 5 whys and Ishikawa, Pareto, c-charts, hull block scoring, equipment risk, and the standards behind the acceptance checks." pageKey="guide">
+  <div class="ph"><div><h1>Guide & standards</h1><p>How an NCR moves from finding to lesson, how each number in ShipTrace is calculated, and which standards the checks follow.</p></div></div>
+  <section class="card"><h2>The NCR workflow</h2><div class="scroll-x" data-label="NCR workflow"><div style="min-width:760px" set:html={flow}></div></div>
+    <p class="fine">ISO 9001:2015 clause 8.7 (control of nonconforming outputs) covers identifying, containing and deciding what to do with the item; clause 10.2 (nonconformity and corrective action) covers finding the cause, acting on it and checking the action worked. ShipTrace's five stages follow that order.</p></section>
+  <div class="card prose" style="max-width:none">
+    <h2>Stages</h2>
+    <table><thead><tr><th>Stage</th><th>What must be recorded to move on</th></tr></thead><tbody>
+      <tr><td>Raised</td><td>Vessel, location (block and frames), category, severity, description, raised by, target date, responsible department.</td></tr>
+      <tr><td>Contained</td><td>Containment (tag, hold, check similar items) and a disposition: rework, repair, use as is (concession), reject / scrap, or return to supplier.</td></tr>
+      <tr><td>Corrected</td><td>The correction made, the primary root cause (6M) and the corrective action that stops it happening again.</td></tr>
+      <tr><td>Verified</td><td>How the work was checked (NDT, test, re-inspection) and by whom.</td></tr>
+      <tr><td>Closed</td><td>Close date and, ideally, a one-line lesson. Class or owner acceptance must be confirmed when the NCR was a hold point.</td></tr>
+    </tbody></table>
+    <p><b>Correction</b> fixes this defect. <b>Corrective action</b> removes its cause. An NCR closed with only a correction is likely to come back — the recurring-defects page shows where that is happening.</p>
+    <h3>Severity and target dates</h3>
+    <p>Critical: affects strength, watertightness, safety or class approval — default target 5 days. Major: fails a drawing, rule or standard requirement — 14 days. Minor: small deviation without effect on function or approval — 21 days. Targets can be changed per NCR.</p>
+
+    <h2>Root cause</h2>
+    <p><b>5 whys:</b> keep asking why until the answer is something the yard can change — usually a method, a check or an arrangement, rather than a person. <b>Ishikawa (fishbone):</b> sorts possible causes into six groups — man, machine, method, material, measurement and environment — so the team considers more than the obvious one. ShipTrace draws the diagram from the causes entered and highlights the primary group.</p>
+
+    <h2 id="methods">How the numbers are calculated</h2>
+    <h3>Pareto</h3><p>Categories sorted by count (or by severity weight, or cost), with each one's share and the running total. The "vital few" are the categories up to the one that takes the running total past 80 %.</p>
+    <h3>c-chart</h3><p>A Shewhart control chart for counts. Centre line c̄ is the mean monthly NCR count over the completed months shown; control limits are c̄ ± 3√c̄ (lower limit not below zero). Two signals are flagged: a month beyond a limit, and eight months in a row on the same side of the centre line. Points inside the limits are normal variation — reacting to them one by one makes things worse.</p>
+    <div class="formula">UCL = c̄ + 3√c̄ &nbsp;&nbsp; LCL = max(0, c̄ − 3√c̄)</div>
+    <h3>Escape rate</h3><p>Share of NCRs found by the class society, the owner or on trials rather than by the yard's own inspection. A rising escape rate means defects are getting past internal QA.</p>
+    <h3>Hull block score</h3><p>For each block: the sum over its NCRs of a severity weight (critical 5, major 3, minor 1) × ½^(age in days ÷ 120), × 1.5 while the NCR is open. Recent, severe, open problems dominate; old closed ones fade.</p>
+    <h3>Recurring defects</h3><p>NCRs with the same category and defect type are grouped. A group is a pattern when it has three or more NCRs, or occurs on two or more vessels; it is active when the last one is within 90 days. The usual cause is the most frequent primary root cause in the group.</p>
+    <h3>Equipment risk</h3><p>Over the time in service (at most the last three years): MTBF = hours in service ÷ failures; MTTR = mean downtime per failure; inherent availability Ai = MTBF ÷ (MTBF + MTTR). Likelihood 1–5 from failures per year (none, &lt; 0.5, &lt; 1, &lt; 2, ≥ 2), one step higher if the service is overdue. Risk = likelihood × consequence; 15 or more is high, 8–14 medium.</p>
+    <h3>Cost of poor quality</h3><p>Rework cost per NCR = labour hours × rate + material + other (NDT, crane, class attendance). It covers internal failure cost only, not delay or warranty.</p>
+
+    <h2 id="standards">Standards behind the acceptance checks</h2>
+    <ul>
+      <li><b>ISO 5817</b> — Welding: fusion-welded joints in steel, nickel, titanium and their alloys; quality levels for imperfections (levels B, C, D). Imperfection numbers from <b>ISO 6520-1</b>.</li>
+      <li><b>IACS Recommendation No. 47</b> — Shipbuilding and Repair Quality Standard, Part A (new construction): alignment, edge preparation, weld profile, fairness and remedial methods.</li>
+      <li><b>IMO resolution MSC.215(82)</b> — Performance standard for protective coatings (PSPC) for dedicated seawater ballast tanks and double-side skin spaces; 90/10 rule, NDFT 320 µm for epoxy systems.</li>
+      <li><b>ISO 19840</b> — Measurement of and acceptance criteria for dry film thickness on rough surfaces (80/20 rule).</li>
+      <li><b>ISO 9001:2015</b> — clauses 8.7 and 10.2.</li>
+    </ul>
+    <p>The checks are screening aids. The contract, the approved drawings and the class society's rules decide which standard, edition and level apply. Where a yard standard is approved by class, it governs.</p>
+
+    <h2>Your data</h2>
+    <p>ShipTrace runs in the browser. Records are saved in this browser's local storage and photos in its IndexedDB; nothing is uploaded. Clearing the browser's site data deletes them — export a JSON copy from <a href="/settings/">Yard, vessels & data</a> regularly. The demonstration data describes a fictional yard and fictional vessels; every name in it is invented.</p>
+    <h2>Shortcuts</h2>
+    <p><kbd>/</kbd> search NCRs · on the hull map, <kbd>Tab</kbd> to a block and <kbd>Enter</kbd> to open it · NCR pages print as an A4 NCR form with signature boxes.</p>
+  </div>
+</AppShell>

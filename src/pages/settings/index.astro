@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Yard, vessels & data" description="Set the yard name, currency and NCR numbering, define vessels with their frames and block division, and export, import or clear the register." pageKey="settings">
+  <div class="ph"><div><h1>Yard, vessels & data</h1><p>Your yard's settings, the vessels under construction with their block division, and the register's data.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/settings';
+  init();
+</script>

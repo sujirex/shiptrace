@@ -1,0 +1,11 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="Yard equipment risk" description="Reliability and risk of yard equipment that affects quality: MTBF, MTTR, availability, service due dates and a 5 × 5 likelihood-consequence risk matrix." pageKey="equipment" wide>
+  <div class="ph"><div><h1>Yard equipment risk</h1><p>Cranes, welding sets, compressors, dehumidifiers and test gauges. When they fail or drift, NCRs follow. Track failures and service, and see which items carry the most risk.</p></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/equipment';
+  init();
+</script>

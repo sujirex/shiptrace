@@ -1,0 +1,12 @@
+---
+import AppShell from '../../layouts/AppShell.astro';
+---
+<AppShell title="NCR register" description="Every non-conformance report in one register: filter by vessel, block, stage, severity, category or department, search the text, sort and export to CSV." pageKey="ncr" wide>
+  <div class="ph"><div><h1>NCR register</h1><p>Search and filter every non-conformance report. Filters are kept in the address, so a view can be bookmarked or sent to a colleague.</p></div>
+    <div class="acts"><a class="btn primary" href="/ncr/new/">Raise an NCR</a></div></div>
+  <div id="app"><p class="muted">Loading…</p></div>
+</AppShell>
+<script>
+  import { init } from '../../scripts/pages/register';
+  init();
+</script>
